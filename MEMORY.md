@@ -19,7 +19,7 @@
 - Retry: `0/3`
 - fingerprint: `gradient-subtle-edge017-center0119`
 - blocker: none.
-- 마지막 정상 commit·URL: pending gradient-subtle commit; `https://vexcav.github.io/` and `https://vexcav.github.io/games.html`.
+- 마지막 정상 commit·URL: `930cc5d Subdue ambient line gradient`; `https://vexcav.github.io/` and `https://vexcav.github.io/games.html`.
 
 ## Acceptance
 - Static relative-path site runs without build/backend.
@@ -48,4 +48,4 @@
 |---|---|---|---|---|---|---|
 | Focus/dot-line visibility | PASS | CODEX_WORKER + Claude `claude-sonnet-5` | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | post PASS | 0 | Deploy |
 | Deploy + ambient fade push | PASS | CODEX_WORKER, no wait | `script.js`, `styles.css`, `MEMORY.md`, `AORR_LOG.md` | HTTP 200, cache-bust script OK | 0 | Visual review |
-| Subdue ambient gradient | PASS | CODEX_WORKER, no wait | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | static check OK | 0 | Push/deploy |
+| Subdue ambient gradient | PASS | CODEX_WORKER, no wait | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | pushed, cache propagation pending | 0 | Verify cache refresh |
