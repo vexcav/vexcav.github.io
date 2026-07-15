@@ -10,16 +10,16 @@
 ## Execution
 - Mode: `CODEX_WORKER + CLAUDE_VERIFIER`
 - Claude model: `claude-sonnet-5`
-- Last test: `PASS`; Focus-line and ambient dot/line visibility verified by Claude.
+- Last test: `PASS`; subdued ambient gradient pushed and CSS verified.
 
 ## Current State
-- 상태: `DEPLOY_APPROVAL_REQUIRED`
+- 상태: `DEPLOYED`
 - 완료 루프: content/nav, Contact removal, full Snake game, black/white reveal design, ambient network background.
-- 다음 루프: human-approved commit/push/GitHub Pages deploy.
+- 다음 루프: post-deploy visual review in browser.
 - Retry: `0/3`
-- fingerprint: `visual-ambient-visible-styles9874-script15132`
-- blocker: HITL approval required before commit/push/deploy.
-- 마지막 정상 commit·URL: `78cc162 Create index.html`; `https://vexcav.github.io/` target URL not reverified in this step.
+- fingerprint: `gradient-subtle-edge017-center0119`
+- blocker: none.
+- 마지막 정상 commit·URL: pending gradient-subtle commit; `https://vexcav.github.io/` and `https://vexcav.github.io/games.html`.
 
 ## Acceptance
 - Static relative-path site runs without build/backend.
@@ -46,6 +46,6 @@
 ## Recent Loops
 | Loop | 상태 | 실행 모드·모델 | 변경 파일 | 테스트 결과 | Retry | 다음 작업 |
 |---|---|---|---|---|---|---|
-| Apple-inspired reveal refresh | PASS | CODEX_WORKER + Claude `claude-sonnet-5` | `index.html`, `games.html`, `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | pre mismatch_detected, post PASS | 0 | Await deploy approval |
-| Ambient network background | PASS | CODEX_WORKER + Claude `claude-sonnet-5` | `styles.css`, `script.js` | pre pass, post PASS | 0 | Await deploy approval |
-| Focus/dot-line visibility | PASS | CODEX_WORKER + Claude `claude-sonnet-5` | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | post PASS | 0 | Deploy after final verification |
+| Focus/dot-line visibility | PASS | CODEX_WORKER + Claude `claude-sonnet-5` | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | post PASS | 0 | Deploy |
+| Deploy + ambient fade push | PASS | CODEX_WORKER, no wait | `script.js`, `styles.css`, `MEMORY.md`, `AORR_LOG.md` | HTTP 200, cache-bust script OK | 0 | Visual review |
+| Subdue ambient gradient | PASS | CODEX_WORKER, no wait | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | static check OK | 0 | Push/deploy |

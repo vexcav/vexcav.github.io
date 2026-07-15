@@ -149,9 +149,9 @@
 
         var lineAlpha = ambientLineStates[pairKey];
         var lineGradient = ambientContext.createLinearGradient(firstPoint.x, firstPoint.y, secondPoint.x, secondPoint.y);
-        lineGradient.addColorStop(0, ambientColorWithAlpha("--ambient-line-edge", "rgba(188, 188, 196, 0.34)", lineAlpha));
-        lineGradient.addColorStop(0.5, ambientColorWithAlpha("--ambient-line-center", "rgba(88, 88, 96, 0.12)", lineAlpha));
-        lineGradient.addColorStop(1, ambientColorWithAlpha("--ambient-line-edge", "rgba(188, 188, 196, 0.34)", lineAlpha));
+        lineGradient.addColorStop(0, ambientColorWithAlpha("--ambient-line-edge", "rgba(188, 188, 196, 0.17)", lineAlpha));
+        lineGradient.addColorStop(0.5, ambientColorWithAlpha("--ambient-line-center", "rgba(132, 132, 137, 0.119)", lineAlpha));
+        lineGradient.addColorStop(1, ambientColorWithAlpha("--ambient-line-edge", "rgba(188, 188, 196, 0.17)", lineAlpha));
 
         ambientContext.strokeStyle = lineGradient;
         ambientContext.beginPath();

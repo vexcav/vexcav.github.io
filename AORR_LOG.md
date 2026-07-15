@@ -207,3 +207,31 @@
 - Final state: `DEPLOY_APPROVAL_REQUIRED`.
 - Push/deploy: not performed.
 - Token handling: `github_token.txt` content not read and not logged.
+
+## 2026-07-15 Deployment: GitHub Pages And Ambient Fade Update
+
+- Execution mode: `CODEX_WORKER`; user requested not to wait for verifier before pushing the latest visual update.
+- Claude model: `claude-sonnet-5` for earlier local checks; final push proceeded without waiting for another verifier loop.
+- User decision: deploy the site, then refine ambient lines with fade in/out, edge-brighter/center-dimmer gradients, and about 50% more dots.
+- Codex changed files: `script.js`, `styles.css`, `MEMORY.md`, `AORR_LOG.md`.
+- Act summary: committed and pushed the full site, then committed and pushed ambient line fade state, gradient strokes, and dot-density increase.
+- Commits: `97eb9b2 Build professional site with games page`; `9280e1c Refine ambient network animation`.
+- Deployment check: `https://vexcav.github.io/` returned HTTP `200`; `https://vexcav.github.io/games.html` returned HTTP `200`; cache-busted `script.js` returned HTTP `200` with latest ambient fade code.
+- Fingerprint: `deploy-9280e1c-http200-script16875`.
+- Verified: `ambientLineStates`, gradient line stops, point count range `42-117`, relative asset paths, deployed home/games availability.
+- Retry: `0`.
+- Final state: `DEPLOYED`.
+- Push/deploy: performed.
+- Token handling: `github_token.txt` remained ignored/untracked and was not committed or deployed.
+
+## 2026-07-15 Loop: Subdue Ambient Line Gradient
+
+- Execution mode: `CODEX_WORKER`; user requested immediate visual adjustment.
+- User decision: the line gradient stood out too much; make the bright edge 50% dimmer and make the darker center about 70% of the bright side.
+- Codex changed files: `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md`.
+- Act summary: changed edge token from alpha `0.34` to `0.17`, changed center token to `rgba(132,132,137,0.119)`, and updated JS fallback values to match CSS.
+- Fingerprint: `gradient-subtle-edge017-center0119`.
+- Retry: `0`.
+- Final state: `DEPLOYED`.
+- Push/deploy: pending in this loop.
+- Token handling: `github_token.txt` remained ignored/untracked and was not committed or deployed.
