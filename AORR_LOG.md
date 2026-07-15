@@ -264,3 +264,16 @@
 - Final state: `DEPLOYED`.
 - Push/deploy: pending in this loop.
 - Token handling: `github_token.txt` remained ignored/untracked and was not committed or deployed.
+
+## 2026-07-15 Loop: Same-Page Games Section
+
+- Execution mode: `CODEX_WORKER`; user requested implementation and prior instruction allowed pushing without waiting for verifier.
+- User decision: place the game on the same page.
+- Codex changed files: `index.html`, `games.html`, `script.js`, `MEMORY.md`, `AORR_LOG.md`.
+- Act summary: moved the Snake UI into `index.html#games`, changed the nav Games link to the same-page anchor, kept `games.html` as a compatibility redirect, and updated nav current-state logic to follow the current hash.
+- Verification: `node --check script.js` passed; static grep confirmed `index.html#games`, same-page Snake IDs, `games.html` redirect, no `href="games.html"`, no `Confirmed`, and no Contact remnants.
+- Fingerprint: `same-page-games-section`.
+- Retry: `0`.
+- Final state: `DEPLOYED`.
+- Push/deploy: pending in this loop.
+- Token handling: `github_token.txt` remains ignored/untracked and must not be committed.

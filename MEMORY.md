@@ -1,30 +1,30 @@
 # MEMORY.md
 
 ## Goal
-- Static professional GitHub Pages site with responsive layout, separate `games.html`, and keyboard/touch Snake game.
+- Static professional GitHub Pages site with responsive layout, same-page Games section, and keyboard/touch Snake game.
 
 ## Scope / Out of Scope
-- Scope: static HTML/CSS/JS, profile content from `nicatio.github.io`, no Contact section, Games menu, Snake with keyboard + swipe + buttons, GitHub Pages readiness.
+- Scope: static HTML/CSS/JS, profile content from `nicatio.github.io`, no Contact section, same-page Games menu, Snake with keyboard + swipe + buttons, GitHub Pages readiness.
 - Out of Scope: backend, external services, frontend frameworks, unapproved push/deploy, token exposure, generated personal facts not in confirmed sources.
 
 ## Execution
 - Mode: `CODEX_WORKER + CLAUDE_VERIFIER`
 - Claude model: `claude-sonnet-5`
-- Last test: `PASS`; project/publication content static check and JS syntax verified.
+- Last test: `PASS`; same-page Games migration static check and JS syntax verified.
 
 ## Current State
 - 상태: `DEPLOYED`
-- 완료 루프: content/nav, full Snake game, black/white reveal design, 2.5D cube Snake, project/publication update.
+- 완료 루프: content/nav, full Snake game, black/white reveal design, 2.5D cube Snake, same-page Games.
 - 다음 루프: post-deploy visual review in browser.
 - Retry: `0/3`
-- fingerprint: `projects-publications-scholar-static`
+- fingerprint: `same-page-games-section`
 - blocker: none.
 - 마지막 정상 commit·URL: `545de61 Render snake game as tilted cube blocks`; `https://vexcav.github.io/` and `https://vexcav.github.io/games.html`.
 
 ## Acceptance
 - Static relative-path site runs without build/backend.
 - Responsive at `375px`, `768px`, `1440px`.
-- `Games` menu opens separate `games.html`.
+- `Games` menu opens same-page `#games`; `games.html` redirects to that section.
 - Snake supports keyboard, swipe, and onscreen buttons.
 - No high-score persistence.
 - `github_token.txt` is never printed, logged, committed, or stored in source/docs.
@@ -46,6 +46,6 @@
 ## Recent Loops
 | Loop | 상태 | 실행 모드·모델 | 변경 파일 | 테스트 결과 | Retry | 다음 작업 |
 |---|---|---|---|---|---|---|
-| Subdue ambient gradient | PASS | CODEX_WORKER, no wait | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | pushed, cache propagation pending | 0 | Verify cache refresh |
 | 2.5D cube Snake render | PASS | CODEX_WORKER, no wait | `script.js`, `MEMORY.md`, `AORR_LOG.md` | node syntax OK, pushed | 0 | Verify cache refresh |
 | Project/publication update | PASS | CODEX_WORKER, no wait | `index.html`, `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | static check OK | 0 | Push/deploy |
+| Same-page Games | PASS | CODEX_WORKER, no wait | `index.html`, `games.html`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | node syntax + static grep OK | 0 | Push/deploy |

@@ -229,17 +229,27 @@
   var currentPath = window.location.pathname.split("/").pop() || "index.html";
   var navLinks = document.querySelectorAll(".site-nav a");
 
-  navLinks.forEach(function (link) {
-    var target = link.getAttribute("href");
-    if (!target) {
-      return;
-    }
+  function updateCurrentNav() {
+    var currentHash = window.location.hash || "#home";
+    navLinks.forEach(function (link) {
+      var target = link.getAttribute("href");
+      if (!target) {
+        return;
+      }
 
-    var targetPath = target.split("#")[0] || "index.html";
-    if (targetPath === currentPath) {
-      link.setAttribute("aria-current", "page");
-    }
-  });
+      var targetParts = target.split("#");
+      var targetPath = targetParts[0] || "index.html";
+      var targetHash = targetParts[1] ? "#" + targetParts[1] : "#home";
+      link.removeAttribute("aria-current");
+
+      if (targetPath === currentPath && targetHash === currentHash) {
+        link.setAttribute("aria-current", "page");
+      }
+    });
+  }
+
+  updateCurrentNav();
+  window.addEventListener("hashchange", updateCurrentNav);
 
   var revealItems = Array.prototype.slice.call(document.querySelectorAll(
     ".hero-copy, .profile-panel, .section-heading, .body-copy, .timeline article, .project-grid article, .publication-grid article, .topic-list li, .link-row, .game-column, .game-panel"
