@@ -289,6 +289,7 @@
   var speedSelect = document.getElementById("speed-select");
   var gridSelect = document.getElementById("grid-select");
   var directionButtons = document.querySelectorAll("[data-direction]");
+  var gameStage = document.querySelector("[data-game-stage]");
 
   var directions = {
     up: { x: 0, y: -1 },
@@ -319,6 +320,12 @@
   var bestScore = 0;
   var status;
   var timerId = null;
+  var gameRenderFrameId = null;
+  var swipeStart = null;
+  var visualTiltX = 0.62;
+  var visualTiltY = -0.18;
+  var targetTiltX = 0.62;
+  var targetTiltY = -0.18;
   var speed;
 
   function readSettings() {
@@ -330,6 +337,22 @@
 
   function themeColor(name, fallback) {
     return rootStyles.getPropertyValue(name).trim() || fallback;
+  }
+
+  function setBoardTilt(name) {
+    var tiltTargets = {
+      up: { x: 0.74, y: -0.18 },
+      down: { x: 0.48, y: -0.18 },
+      left: { x: 0.62, y: 0.06 },
+      right: { x: 0.62, y: -0.42 }
+    };
+    var nextTilt = tiltTargets[name];
+    if (!nextTilt || reducedMotion) {
+      return;
+    }
+
+    targetTiltX = nextTilt.x;
+    targetTiltY = nextTilt.y;
   }
 
   function setStatus(nextStatus) {
@@ -391,36 +414,203 @@
   function clearBoard() {
     context.fillStyle = themeColor("--bg", "#000000");
     context.fillRect(0, 0, board.width, board.height);
-    context.strokeStyle = themeColor("--line", "#263644");
-
-    for (var line = 0; line <= gridSize; line += 1) {
-      var pos = line * cellSize;
-      context.beginPath();
-      context.moveTo(pos, 0);
-      context.lineTo(pos, board.height);
-      context.moveTo(0, pos);
-      context.lineTo(board.width, pos);
-      context.stroke();
-    }
   }
 
-  function drawCell(position, color) {
-    var inset = Math.max(2, cellSize * 0.08);
+  function projectCubePoint(x, y, z) {
+    var scale = board.width / (gridSize * 1.42);
+    var centerOffset = gridSize / 2;
+    var worldX = x - centerOffset;
+    var worldY = y - centerOffset;
+    var cosX = Math.cos(visualTiltX);
+    var sinX = Math.sin(visualTiltX);
+    var cosY = Math.cos(visualTiltY);
+    var sinY = Math.sin(visualTiltY);
+    var rotatedY = worldY * cosX - z * sinX;
+    var rotatedZ = worldY * sinX + z * cosX;
+    var rotatedX = worldX * cosY + rotatedZ * sinY;
+
+    return {
+      x: board.width / 2 + rotatedX * scale,
+      y: board.height / 2 + rotatedY * scale
+    };
+  }
+
+  function cubeVertices(position, height) {
+    var inset = 0.08;
+    var x0 = position.x + inset;
+    var y0 = position.y + inset;
+    var x1 = position.x + 1 - inset;
+    var y1 = position.y + 1 - inset;
+
+    return {
+      top: [
+        projectCubePoint(x0, y0, height),
+        projectCubePoint(x1, y0, height),
+        projectCubePoint(x1, y1, height),
+        projectCubePoint(x0, y1, height)
+      ],
+      bottom: [
+        projectCubePoint(x0, y0, 0),
+        projectCubePoint(x1, y0, 0),
+        projectCubePoint(x1, y1, 0),
+        projectCubePoint(x0, y1, 0)
+      ]
+    };
+  }
+
+  function drawPath(points) {
+    context.beginPath();
+    context.moveTo(points[0].x, points[0].y);
+    points.slice(1).forEach(function (point) {
+      context.lineTo(point.x, point.y);
+    });
+    context.closePath();
+  }
+
+  function fillFace(points, color) {
+    drawPath(points);
     context.fillStyle = color;
-    context.fillRect(
-      position.x * cellSize + inset,
-      position.y * cellSize + inset,
-      cellSize - inset * 2,
-      cellSize - inset * 2
-    );
+    context.fill();
+  }
+
+  function strokeFace(points, color, width) {
+    drawPath(points);
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.stroke();
+  }
+
+  function drawHollowCube(position) {
+    var vertices = cubeVertices(position, 0.42);
+    var top = vertices.top;
+    var bottom = vertices.bottom;
+
+    context.strokeStyle = "rgba(245, 245, 247, 0.075)";
+    context.lineWidth = 0.55;
+    strokeFace(top, "rgba(245, 245, 247, 0.075)", 0.55);
+    strokeFace(bottom, "rgba(245, 245, 247, 0.04)", 0.45);
+
+    top.forEach(function (point, index) {
+      context.beginPath();
+      context.moveTo(point.x, point.y);
+      context.lineTo(bottom[index].x, bottom[index].y);
+      context.stroke();
+    });
+  }
+
+  function drawSolidCube(position, palette) {
+    var vertices = cubeVertices(position, 0.62);
+    var top = vertices.top;
+    var bottom = vertices.bottom;
+    var front = [top[3], top[2], bottom[2], bottom[3]];
+    var right = [top[1], top[2], bottom[2], bottom[1]];
+    var left = [top[0], top[3], bottom[3], bottom[0]];
+
+    fillFace(left, palette.dark);
+    fillFace(right, palette.side);
+    fillFace(front, palette.side);
+    fillFace(top, palette.top);
+    strokeFace(top, palette.edge, 0.9);
+  }
+
+  function drawGameCube(position, kind, index) {
+    if (kind === "food") {
+      drawSolidCube(position, {
+        top: "rgba(255, 255, 255, 0.95)",
+        side: "rgba(210, 230, 240, 0.58)",
+        dark: "rgba(125, 211, 252, 0.24)",
+        edge: "rgba(255, 255, 255, 0.72)"
+      });
+      return;
+    }
+
+    drawSolidCube(position, {
+      top: index === 0 ? themeColor("--accent-strong", "#d9f2ff") : themeColor("--accent", "#7dd3fc"),
+      side: index === 0 ? "rgba(125, 211, 252, 0.7)" : "rgba(125, 211, 252, 0.46)",
+      dark: "rgba(28, 105, 140, 0.42)",
+      edge: "rgba(217, 242, 255, 0.64)"
+    });
+  }
+
+  function sortedCellPositions() {
+    var cells = [];
+    var x;
+    var y;
+    for (y = 0; y < gridSize; y += 1) {
+      for (x = 0; x < gridSize; x += 1) {
+        cells.push({ x: x, y: y, depth: x + y });
+      }
+    }
+    return cells.sort(function (first, second) {
+      return first.depth - second.depth;
+    });
   }
 
   function render() {
     clearBoard();
-    drawCell(food, themeColor("--signal", "#ffffff"));
-    snake.forEach(function (part, index) {
-      drawCell(part, index === 0 ? themeColor("--accent-strong", "#d9f2ff") : themeColor("--accent", "#7dd3fc"));
+    sortedCellPositions().forEach(function (cell) {
+      if (!snakeContains(cell) && !positionsEqual(cell, food)) {
+        drawHollowCube(cell);
+      }
     });
+
+    snake.concat([food]).sort(function (first, second) {
+      return first.x + first.y - (second.x + second.y);
+    }).forEach(function (part) {
+      if (positionsEqual(part, food)) {
+        drawGameCube(part, "food", 0);
+        return;
+      }
+
+      snake.forEach(function (snakePart, index) {
+        if (positionsEqual(part, snakePart)) {
+          drawGameCube(snakePart, "snake", index);
+        }
+      });
+    });
+  }
+
+  function startGameRenderer() {
+    if (reducedMotion) {
+      render();
+      return;
+    }
+
+    if (gameRenderFrameId !== null || document.hidden) {
+      return;
+    }
+
+    gameRenderFrameId = window.requestAnimationFrame(renderGameFrame);
+  }
+
+  function stopGameRenderer() {
+    if (gameRenderFrameId === null) {
+      return;
+    }
+
+    window.cancelAnimationFrame(gameRenderFrameId);
+    gameRenderFrameId = null;
+  }
+
+  function renderGameFrame() {
+    visualTiltX += (targetTiltX - visualTiltX) * 0.075;
+    visualTiltY += (targetTiltY - visualTiltY) * 0.075;
+    render();
+    if (document.hidden) {
+      gameRenderFrameId = null;
+      return;
+    }
+
+    gameRenderFrameId = window.requestAnimationFrame(renderGameFrame);
+  }
+
+  function handleGameVisibility() {
+    if (document.hidden) {
+      stopGameRenderer();
+      return;
+    }
+
+    startGameRenderer();
   }
 
   function isOpposite(nextDirection) {
@@ -438,6 +628,7 @@
     }
 
     pendingDirection = nextDirection;
+    setBoardTilt(name);
     if (status === "ready") {
       startGame();
     }
@@ -549,6 +740,7 @@
   });
 
   gridSelect.addEventListener("change", resetGame);
+  document.addEventListener("visibilitychange", handleGameVisibility);
 
   directionButtons.forEach(function (button) {
     function activate(event) {
@@ -559,6 +751,33 @@
     button.addEventListener("click", activate);
     button.addEventListener("pointerdown", activate);
   });
+
+  (gameStage || board).addEventListener("touchstart", function (event) {
+    var touch = event.changedTouches[0];
+    swipeStart = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+
+  (gameStage || board).addEventListener("touchend", function (event) {
+    if (!swipeStart) {
+      return;
+    }
+
+    var touch = event.changedTouches[0];
+    var deltaX = touch.clientX - swipeStart.x;
+    var deltaY = touch.clientY - swipeStart.y;
+    swipeStart = null;
+
+    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 24) {
+      return;
+    }
+
+    event.preventDefault();
+    if (Math.abs(deltaX) > Math.abs(deltaY)) {
+      setDirection(deltaX > 0 ? "right" : "left");
+    } else {
+      setDirection(deltaY > 0 ? "down" : "up");
+    }
+  }, { passive: false });
 
   window.addEventListener("keydown", function (event) {
     var directionName = keyMap[event.code];
@@ -606,4 +825,5 @@
   };
 
   resetGame();
+  startGameRenderer();
 }());

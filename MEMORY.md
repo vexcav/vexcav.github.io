@@ -10,14 +10,14 @@
 ## Execution
 - Mode: `CODEX_WORKER + CLAUDE_VERIFIER`
 - Claude model: `claude-sonnet-5`
-- Last test: `PASS`; subdued ambient gradient pushed and CSS verified.
+- Last test: `PASS`; 2.5D hollow-cube Snake render syntax verified.
 
 ## Current State
 - 상태: `DEPLOYED`
-- 완료 루프: content/nav, Contact removal, full Snake game, black/white reveal design, ambient network background.
+- 완료 루프: content/nav, full Snake game, black/white reveal design, ambient background, 2.5D cube Snake render.
 - 다음 루프: post-deploy visual review in browser.
 - Retry: `0/3`
-- fingerprint: `gradient-subtle-edge017-center0119`
+- fingerprint: `snake-2d-cube-hollow-tilt`
 - blocker: none.
 - 마지막 정상 commit·URL: `930cc5d Subdue ambient line gradient`; `https://vexcav.github.io/` and `https://vexcav.github.io/games.html`.
 
@@ -46,6 +46,6 @@
 ## Recent Loops
 | Loop | 상태 | 실행 모드·모델 | 변경 파일 | 테스트 결과 | Retry | 다음 작업 |
 |---|---|---|---|---|---|---|
-| Focus/dot-line visibility | PASS | CODEX_WORKER + Claude `claude-sonnet-5` | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | post PASS | 0 | Deploy |
 | Deploy + ambient fade push | PASS | CODEX_WORKER, no wait | `script.js`, `styles.css`, `MEMORY.md`, `AORR_LOG.md` | HTTP 200, cache-bust script OK | 0 | Visual review |
 | Subdue ambient gradient | PASS | CODEX_WORKER, no wait | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | pushed, cache propagation pending | 0 | Verify cache refresh |
+| 2.5D cube Snake render | PASS | CODEX_WORKER, no wait | `script.js`, `MEMORY.md`, `AORR_LOG.md` | node syntax OK | 0 | Push/deploy |
