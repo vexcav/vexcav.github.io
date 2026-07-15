@@ -19,7 +19,7 @@
 - Retry: `0/3`
 - fingerprint: `snake-2d-cube-hollow-tilt`
 - blocker: none.
-- 마지막 정상 commit·URL: `930cc5d Subdue ambient line gradient`; `https://vexcav.github.io/` and `https://vexcav.github.io/games.html`.
+- 마지막 정상 commit·URL: `545de61 Render snake game as tilted cube blocks`; `https://vexcav.github.io/` and `https://vexcav.github.io/games.html`.
 
 ## Acceptance
 - Static relative-path site runs without build/backend.
@@ -48,4 +48,4 @@
 |---|---|---|---|---|---|---|
 | Deploy + ambient fade push | PASS | CODEX_WORKER, no wait | `script.js`, `styles.css`, `MEMORY.md`, `AORR_LOG.md` | HTTP 200, cache-bust script OK | 0 | Visual review |
 | Subdue ambient gradient | PASS | CODEX_WORKER, no wait | `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md` | pushed, cache propagation pending | 0 | Verify cache refresh |
-| 2.5D cube Snake render | PASS | CODEX_WORKER, no wait | `script.js`, `MEMORY.md`, `AORR_LOG.md` | node syntax OK | 0 | Push/deploy |
+| 2.5D cube Snake render | PASS | CODEX_WORKER, no wait | `script.js`, `MEMORY.md`, `AORR_LOG.md` | node syntax OK, pushed | 0 | Verify cache refresh |
