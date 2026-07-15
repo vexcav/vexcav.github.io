@@ -219,7 +219,8 @@ dd {
 }
 
 .timeline,
-.project-grid {
+.project-grid,
+.publication-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
@@ -227,6 +228,7 @@ dd {
 
 .timeline article,
 .project-grid article,
+.publication-grid article,
 .topic-list li,
 .game-stage,
 .game-dashboard,
@@ -240,6 +242,7 @@ dd {
 
 .timeline article:hover,
 .project-grid article:hover,
+.publication-grid article:hover,
 .topic-list li:hover,
 .link-row a:hover {
   transform: translateY(-2px);
@@ -251,6 +254,7 @@ dd {
 
 .timeline article,
 .project-grid article,
+.publication-grid article,
 .topic-list li,
 .link-row a,
 button {
@@ -258,12 +262,14 @@ button {
 }
 
 .timeline h3,
-.project-grid h3 {
+.project-grid h3,
+.publication-grid h3 {
   margin: 0.35rem 0;
 }
 
 .timeline p,
 .project-grid p,
+.publication-grid p,
 .body-copy {
   margin: 0;
   color: var(--muted);
@@ -274,8 +280,20 @@ button {
   font-size: 1.05rem;
 }
 
-.project-grid article {
+.project-grid article,
+.publication-grid article {
   padding: 1.2rem;
+}
+
+.publication-grid {
+  margin-top: 1rem;
+}
+
+.publication-grid span {
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .topic-list {
@@ -502,7 +520,8 @@ button:hover {
   }
 
   .timeline,
-  .project-grid {
+  .project-grid,
+  .publication-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -532,7 +551,8 @@ button:hover {
   }
 
   .timeline,
-  .project-grid {
+  .project-grid,
+  .publication-grid {
     grid-template-columns: 1fr;
   }
 
@@ -562,6 +582,7 @@ button:hover {
   .reveal-ready .reveal-item,
   .timeline article:hover,
   .project-grid article:hover,
+  .publication-grid article:hover,
   .topic-list li:hover,
   .link-row a:hover {
     transform: none !important;
@@ -570,6 +591,7 @@ button:hover {
 
   .timeline article,
   .project-grid article,
+  .publication-grid article,
   .topic-list li,
   .link-row a,
   button {

@@ -242,7 +242,7 @@
   });
 
   var revealItems = Array.prototype.slice.call(document.querySelectorAll(
-    ".hero-copy, .profile-panel, .section-heading, .body-copy, .timeline article, .project-grid article, .topic-list li, .link-row, .game-column, .game-panel"
+    ".hero-copy, .profile-panel, .section-heading, .body-copy, .timeline article, .project-grid article, .publication-grid article, .topic-list li, .link-row, .game-column, .game-panel"
   ));
 
   if (revealItems.length > 0) {

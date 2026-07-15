@@ -250,3 +250,17 @@
 - Commit: `545de61 Render snake game as tilted cube blocks`.
 - Push/deploy: performed; GitHub Pages cache propagation check pending.
 - Token handling: `github_token.txt` remained ignored/untracked and was not committed or deployed.
+
+## 2026-07-15 Loop: Project And Publication Content Update
+
+- Execution mode: `CODEX_WORKER`; user requested content update and prior instruction allowed pushing without waiting for verifier.
+- Source: Google Scholar profile `T9U4lCUAAAAJ` and user-provided project participation details.
+- User decision: remove `Confirmed` from project heading, add AR Doodle and Galaxy XR Head Tracking with SLAM, and make publication details visible from Google Scholar data.
+- Codex changed files: `index.html`, `styles.css`, `script.js`, `MEMORY.md`, `AORR_LOG.md`.
+- Act summary: renamed project heading to `Project Areas`, added AR Doodle and Galaxy XR Head Tracking cards, added selected publication/patent cards with venue/year/citation counts, and included publication cards in reveal animation.
+- Verification: `node --check script.js` passed; static grep confirmed no `Confirmed` or Contact remnants in deployed pages; `github_token.txt` remained untracked.
+- Fingerprint: `projects-publications-scholar-static`.
+- Retry: `0`.
+- Final state: `DEPLOYED`.
+- Push/deploy: pending in this loop.
+- Token handling: `github_token.txt` remained ignored/untracked and was not committed or deployed.
