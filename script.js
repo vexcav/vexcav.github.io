@@ -19,6 +19,7 @@
     }
 
     var ambientPoints = [];
+    var ambientLineStates = Object.create(null);
     var ambientFrameId = null;
     var ambientRootStyles = window.getComputedStyle(document.documentElement);
     var ambientWidth = 0;
@@ -26,6 +27,21 @@
 
     function ambientColor(name, fallback) {
       return ambientRootStyles.getPropertyValue(name).trim() || fallback;
+    }
+
+    function ambientColorWithAlpha(name, fallback, alphaMultiplier) {
+      var color = ambientColor(name, fallback);
+      var match = color.match(/^rgba?\(([^)]+)\)$/);
+      if (!match) {
+        return color;
+      }
+
+      var parts = match[1].split(",").map(function (part) {
+        return part.trim();
+      });
+      var alpha = parts.length > 3 ? Number(parts[3]) : 1;
+      var nextAlpha = Math.max(0, Math.min(1, alpha * alphaMultiplier));
+      return "rgba(" + parts[0] + ", " + parts[1] + ", " + parts[2] + ", " + nextAlpha.toFixed(3) + ")";
     }
 
     function createAmbientPoint() {
@@ -44,7 +60,7 @@
 
     function desiredAmbientCount() {
       var area = ambientWidth * ambientHeight;
-      return Math.max(28, Math.min(78, Math.round(area / 18000)));
+      return Math.max(42, Math.min(117, Math.round(area / 12000)));
     }
 
     function resizeAmbientCanvas() {
@@ -81,9 +97,8 @@
     }
 
     function drawNearestAmbientLines() {
-      var drawnPairs = Object.create(null);
-      ambientContext.lineWidth = 0.95;
-      ambientContext.strokeStyle = ambientColor("--ambient-line", "rgba(142, 142, 150, 0.26)");
+      var activePairs = Object.create(null);
+      ambientContext.lineWidth = 1.05;
 
       ambientPoints.forEach(function (point, index) {
         var nearestIndex = -1;
@@ -110,14 +125,38 @@
         var first = Math.min(index, nearestIndex);
         var second = Math.max(index, nearestIndex);
         var pairKey = first + "-" + second;
-        if (drawnPairs[pairKey]) {
+        activePairs[pairKey] = true;
+        ambientLineStates[pairKey] = Math.min(1, (ambientLineStates[pairKey] || 0) + 0.075);
+      });
+
+      Object.keys(ambientLineStates).forEach(function (pairKey) {
+        if (!activePairs[pairKey]) {
+          ambientLineStates[pairKey] = Math.max(0, ambientLineStates[pairKey] - 0.045);
+        }
+
+        if (ambientLineStates[pairKey] <= 0.01) {
+          delete ambientLineStates[pairKey];
           return;
         }
 
-        drawnPairs[pairKey] = true;
+        var indexes = pairKey.split("-");
+        var firstPoint = ambientPoints[Number(indexes[0])];
+        var secondPoint = ambientPoints[Number(indexes[1])];
+        if (!firstPoint || !secondPoint) {
+          delete ambientLineStates[pairKey];
+          return;
+        }
+
+        var lineAlpha = ambientLineStates[pairKey];
+        var lineGradient = ambientContext.createLinearGradient(firstPoint.x, firstPoint.y, secondPoint.x, secondPoint.y);
+        lineGradient.addColorStop(0, ambientColorWithAlpha("--ambient-line-edge", "rgba(188, 188, 196, 0.34)", lineAlpha));
+        lineGradient.addColorStop(0.5, ambientColorWithAlpha("--ambient-line-center", "rgba(88, 88, 96, 0.12)", lineAlpha));
+        lineGradient.addColorStop(1, ambientColorWithAlpha("--ambient-line-edge", "rgba(188, 188, 196, 0.34)", lineAlpha));
+
+        ambientContext.strokeStyle = lineGradient;
         ambientContext.beginPath();
-        ambientContext.moveTo(point.x, point.y);
-        ambientContext.lineTo(ambientPoints[nearestIndex].x, ambientPoints[nearestIndex].y);
+        ambientContext.moveTo(firstPoint.x, firstPoint.y);
+        ambientContext.lineTo(secondPoint.x, secondPoint.y);
         ambientContext.stroke();
       });
     }

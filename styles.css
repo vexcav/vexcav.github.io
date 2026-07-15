@@ -13,7 +13,9 @@
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
   --hairline: rgba(255, 255, 255, 0.09);
   --ambient-dot: rgba(214, 214, 220, 0.38);
-  --ambient-line: rgba(142, 142, 150, 0.26);
+  --ambient-line: rgba(142, 142, 150, 0.22);
+  --ambient-line-edge: rgba(188, 188, 196, 0.34);
+  --ambient-line-center: rgba(88, 88, 96, 0.12);
 }
 
 * {
